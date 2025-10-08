@@ -39,9 +39,26 @@
     <main class="container mx-auto">
         <!-- categories -->
         <div id="categories" class="flex justify-center gap-6"></div>
+
         <!-- videos -->
         <div id="video-container" class="mt-8 grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-2"></div>
     </main>
+    <!-- Modal -->
+    <!-- Open the modal using ID.showModal() method -->
+    <button id="show-modal-btn" class="btn hidden" onclick="customModal.showModal()">open modal</button>
+    <dialog id="customModal" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box">
+            <div id="modal-body">
+
+            </div>
+            <div class="modal-action justify-center">
+                <form method="dialog">
+                    <!-- if there is a button in form, it will close the modal -->
+                    <button class="btn btn-wide bg-black text-white hover:text-black hover:bg-gray-100">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Script -->
     <script src="./scripts/app.js"></script>
