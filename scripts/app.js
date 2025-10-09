@@ -42,8 +42,8 @@ const displayCategories = (data) => {
     })
 }
 // load videos
-const loadVideo = () => {
-    fetch('https://openapi.programming-hero.com/api/phero-tube/videos')
+const loadVideo = (searchedText="") => {
+    fetch(`https://openapi.programming-hero.com/api/phero-tube/videos?title=${searchedText}`)
         .then(response => response.json())
         .then(data => videoContainer(data.videos))
 }
@@ -125,6 +125,12 @@ const  showDetails = (video) => {
     // way-2
     document.getElementById('customModal').showModal()
 }
+
+document.getElementById('Search-field').addEventListener('keyup', (e)=>{
+    let searchedText = e.target.value;
+    console.log(searchedText);
+    loadVideo(searchedText)
+})
 // ------------------
 loadCategories()
 loadVideo()
